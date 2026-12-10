@@ -12,8 +12,9 @@ load_dotenv(BASE_DIR / ".env")
 # Directories
 # Use /tmp/data on Render free tier
 DATA_DIR = Path(
-    os.getenv("DATA_DIR", "/tmp/data" if os.getenv("RENDER") else BASE_DIR / "data")
+    os.getenv("DATA_DIR", BASE_DIR / "data")
 )
+
 
 PDF_DIRECTORY = DATA_DIR
 VECTOR_STORE_DIRECTORY = DATA_DIR / "vector_store"

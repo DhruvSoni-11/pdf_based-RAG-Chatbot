@@ -1,8 +1,12 @@
 # PDF RAG Application
+## Demo
+![AI Room booking chatbot - Demo](demo.gif)
 
 A Retrieval-Augmented Generation (RAG) application that allows users to ask questions about PDF documents.
 
 The application retrieves relevant information from PDF documents using semantic similarity search and generates context-aware answers using a Large Language Model.
+
+
 
 ## Features
 
@@ -65,11 +69,11 @@ pdf_based-RAG-Chatbot/
 │   ├── rag_pipeline.py
 │   ├── retriever.py
 │   └── vector_store.py
-
 ├── data/
 │   └── vector_store/
-│
-├── .env
+├── main.py
+├── api.py
+├── streamlit_app.py
 ├── .gitignore
 ├── requirements.txt
 └── README.md
@@ -115,26 +119,18 @@ Create a `.env` file and add your Groq API key.
 GROQ_API_KEY=your_api_key
 ```
 
-### 5. Add PDF documents
-
-Place PDF documents inside:
-
-```text
-data/
-```
-### 5. Run chatbot
+### 5. How to Run chatbot
 after activate the virtual environment
+
+for backend:
 ```bash
-python main.py
+uvicorn api:app --reload
+```
+for Frontend:
+```bash
+streamlit run streamlit_app.py
 ```
 
-## Future Improvements
-
-- Frontend integration using React.
-- Support for additional document formats.
-- Conversation history and memory.
-- Hybrid search and reranking.
-- User authentication.
 
 ## Author
 
